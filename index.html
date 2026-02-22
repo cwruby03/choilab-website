@@ -1,0 +1,1779 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>ChoiLab — Genome & Omics Intelligence Lab</title>
+  <meta name="description" content="ChoiLab — Decoding genomes. Integrating omics. Designing biological intelligence."/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+
+
+  <style>
+    :root{
+      /* Dark (hero) */
+      --bg0:#040713;
+      --bg1:#070a16;
+
+      /* Text */
+      --ink: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.74);
+      --muted2: rgba(255,255,255,.58);
+
+      /* Accent */
+      --a1:#45f3d2; /* mint */
+      --a2:#6aa8ff; /* blue */
+      --a3:#ffb84d; /* amber */
+      --a4:#b58bff; /* violet */
+
+      --shadow: 0 22px 80px rgba(0,0,0,.58);
+      --shadow2: 0 14px 38px rgba(0,0,0,.46);
+
+      --r: 18px;
+      --r2: 26px;
+      --max: 1160px;
+
+      --sans: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      --display: "Space Grotesk", var(--sans);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+      /* Light theme tokens (for sections below hero) */
+      --light-bg: #ffffff;
+      --light-ink: #0b1020;
+      --light-muted: rgba(11,16,32,.72);
+      --light-muted2: rgba(11,16,32,.56);
+      --light-stroke: rgba(11,16,32,.12);
+      --light-card: rgba(255,255,255,.88);
+      --light-shadow: 0 18px 50px rgba(11,16,32,.10);
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--ink);
+      background:
+        radial-gradient(900px 520px at 18% 10%, rgba(106,168,255,.20), transparent 60%),
+        radial-gradient(900px 520px at 86% 18%, rgba(69,243,210,.18), transparent 60%),
+        radial-gradient(900px 520px at 74% 86%, rgba(181,139,255,.16), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    /* Subtle animated grid/noise (hero area feel) */
+    .fx{
+      position:fixed; inset:0;
+      pointer-events:none;
+      z-index:0;
+    }
+    .fx::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 64px 64px;
+      opacity:.20;
+      mask-image: radial-gradient(circle at 50% 12%, rgba(0,0,0,1) 0%, rgba(0,0,0,.55) 40%, rgba(0,0,0,0) 78%);
+      animation: drift 18s linear infinite;
+    }
+    @keyframes drift{ from{ transform: translate3d(0,0,0);} to{ transform: translate3d(240px,160px,0);} }
+
+    main{ position:relative; z-index:1; }
+    .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 18px; }
+    section{ padding: 56px 0; }
+
+    /* ===== NAV ===== */
+    header{
+      position: fixed;
+      top:0; left:0; right:0;
+      z-index:60;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(5,8,20,.64), rgba(5,8,20,.24));
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      transition: .18s ease;
+    }
+    header.scrolled{
+      background: rgba(5,8,20,.78);
+      border-bottom-color: rgba(255,255,255,.14);
+    }
+    .nav{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 12px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 14px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration:none;
+      padding: 4px 0;
+    }
+    /* Larger logo, PNG-only */
+    .logo-img{
+      height: 50px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 14px rgba(106,168,255,.22));
+    }
+    .brand .txt{ position:relative; z-index:1; }
+	/*
+    .brand .title{
+      margin:0;
+      font-family: var(--display);
+      font-weight: 700;
+      letter-spacing: .5px;
+      font-size: 20px;
+      line-height: 1.05;
+    }
+    .brand .sub{
+      margin: 1.5px 0 0;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 18px;
+    }
+	*/
+.brand .title{
+  margin:0;
+  font-family: 'Noto Serif KR', serif;
+  font-weight: 700;
+  letter-spacing: .5px;
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.brand .sub{
+  margin: 1px 0 0;
+  font-family: 'Noto Serif KR', serif;
+  font-weight: 600;
+  font-size: 12px;
+  color: rgba(255,255,255,.75);
+}
+
+    .menu{
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .menu a, .menu button{
+      appearance:none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(255,255,255,.76);
+      text-decoration:none;
+	  font-family: 'Noto Serif KR', serif;
+      font-size: 13.5px;
+      padding: 10px 10px;
+      border-radius: 12px;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      transition: .16s ease;
+      position:relative;
+      white-space:nowrap;
+    }
+    .menu a::after, .menu button::after{
+      content:"";
+      position:absolute;
+      left: 12px; right: 12px; bottom: 6px;
+      height: 1.5px;
+      background: linear-gradient(90deg, rgba(69,243,210,0), rgba(106,168,255,.9), rgba(69,243,210,0));
+      transform: scaleX(0);
+      transform-origin:center;
+      opacity:.85;
+      transition: .18s ease;
+    }
+    .menu a:hover, .menu button:hover{
+      color: var(--ink);
+      background: rgba(255,255,255,.04);
+      border-color: rgba(255,255,255,.10);
+    }
+    .menu a:hover::after, .menu button:hover::after{ transform: scaleX(1); }
+    .menu a.active{
+      color: var(--ink);
+      border-color: rgba(106,168,255,.35);
+      background: rgba(106,168,255,.10);
+      box-shadow: 0 0 0 1px rgba(106,168,255,.10) inset;
+    }
+
+    /* Dropdown */
+    .dd{ position:relative; }
+    .panel{
+      position:absolute;
+      top: 44px;
+      right: 0;
+      width: 250px;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(10,14,30,.92);
+      box-shadow: var(--shadow2);
+      display:none;
+    }
+    .dd.open .panel{ display:block; }
+    .panel a{
+      display:flex;
+      justify-content:space-between;
+      padding: 10px 10px;
+      border-radius: 12px;
+      border:1px solid transparent;
+      color: rgba(255,255,255,.80);
+      text-decoration:none;
+    }
+    .panel a:hover{
+      background: rgba(255,255,255,.05);
+      border-color: rgba(255,255,255,.12);
+      color: var(--ink);
+    }
+    .kbd{ font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.55); }
+
+    /* Mobile */
+    .hamburger{
+      display:none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color: var(--ink);
+    }
+    .drawer{
+      display:none;
+      position:fixed; inset:0;
+      z-index:80;
+      background: rgba(0,0,0,.55);
+      backdrop-filter: blur(10px);
+    }
+    .drawer.open{ display:block; }
+    .drawer-panel{
+      position:absolute; top:0; right:0;
+      height:100%;
+      width: min(380px, 88vw);
+      padding: 14px;
+      background: rgba(10,14,30,.94);
+      border-left: 1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .drawer a{
+      text-decoration:none;
+      color: rgba(255,255,255,.86);
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+    }
+    .drawer a:hover{
+      border-color: rgba(106,168,255,.55);
+      background: rgba(106,168,255,.12);
+    }
+    .xbtn{
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      color: rgba(255,255,255,.88);
+      padding: 8px 10px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    /* ===== HERO (VIDEO) ===== */
+    .home{
+      position:relative;
+      min-height: 100vh;
+      padding: 0;
+      display:flex;
+      align-items:stretch;
+      overflow:hidden;
+    }
+    .home .bgvideo{
+      position:absolute; inset:0;
+      width:100%; height:100%;
+      object-fit: cover;
+	  object-position: top center;
+      transform: scale(1.02);
+      filter: brightness(.60) contrast(1.06) saturate(1.05);
+    }
+
+    .home::before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(1200px 700px at 18% 25%, rgba(106,168,255,.18), transparent 60%),
+        radial-gradient(1100px 700px at 82% 20%, rgba(69,243,210,.14), transparent 62%),
+        radial-gradient(900px 600px at 70% 88%, rgba(181,139,255,.10), transparent 60%),
+        linear-gradient(180deg, rgba(0,0,0,.58), rgba(0,0,0,.62));
+      pointer-events:none;
+    }
+    .home::after{
+      content:"";
+      position:absolute; inset:0;
+      background: radial-gradient(circle at 50% 35%, rgba(0,0,0,.12), rgba(0,0,0,.72) 72%);
+      pointer-events:none;
+      mix-blend-mode:multiply;
+    }
+
+    .home .hero-wrap{
+      position:relative;
+      z-index:2;
+      width:100%;
+      padding-top: 112px; /* space for header */
+      padding-bottom: 62px;
+      display:flex;
+      align-items:center;
+    }
+
+    /* No card box: content sits directly on video */
+    .hero{
+      /* max-width: 860px; */
+	  max-width: 1100px;
+    }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.16);
+      color: rgba(255,255,255,.86);
+      font-family: var(--mono);
+      font-size: 12px;
+      backdrop-filter: blur(10px);
+    }
+    .dot{
+      width:9px; height:9px; border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.95), rgba(69,243,210,.65));
+      box-shadow: 0 0 18px rgba(69,243,210,.35);
+    }
+
+    .motto{
+      margin: 18px 0 10px;
+      font-family: var(--display);
+      font-weight: 700;
+      letter-spacing: .2px;
+      /* font-size: clamp(38px, 5.0vw, 72px); */
+	  font-size: clamp(28px, 4.0vw, 56px);
+      line-height: 1.02;
+      text-shadow: 0 10px 40px rgba(0,0,0,.55);
+    }
+    /* .motto span{ display:block; } */
+
+.motto > span{
+  display:block;
+}
+.motto > span span{
+  display:inline;
+}
+
+    .motto .accent{
+      background: linear-gradient(90deg, var(--a2), var(--a1));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+	
+	/*
+    .lede{
+      margin: 14px 0 0;
+      color: rgba(255,255,255,.82);
+      font-size: 15px;
+      line-height: 1.75;
+      max-width: 72ch;
+      text-shadow: 0 10px 30px rgba(0,0,0,.45);
+    }
+	*/
+
+.lede{
+  margin: 16px 0 0;
+  /* color: rgba(255,255,255,.84); */
+  color: rgba(255,255,255,.62);
+  font-family: 'Source Serif 4', serif;
+  font-size: clamp(16px, 1.25vw, 20px);
+  font-weight: 400;
+  line-height: 1.7;
+  max-width: 78ch;
+  text-shadow: 0 10px 30px rgba(0,0,0,.45);
+}
+
+.lede .k1{ color: rgba(106,168,255,.75); }
+.lede .k2{ color: rgba(69,243,210,.70); }
+.lede .k3{ color: rgba(255,184,77,.70); }
+
+.lede .tail{ color: rgba(255,255,255,.70); }
+.lede span{ margin-right: .35em; }
+
+.lede .k1, .lede .k2, .lede .k3{
+  font-weight: 300;
+  text-decoration: none;
+  padding-bottom: 2px;
+}
+
+    .cta{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top: 20px;
+    }
+    .btn{
+      text-decoration:none;
+      color: rgba(255,255,255,.94);
+      font-size: 13px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.18);
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      transition: .16s ease;
+      backdrop-filter: blur(10px);
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      border-color: rgba(106,168,255,.55);
+      box-shadow: 0 0 0 1px rgba(106,168,255,.14) inset, 0 18px 55px rgba(0,0,0,.35);
+    }
+    .btn.primary{
+      background: linear-gradient(90deg, rgba(106,168,255,.22), rgba(69,243,210,.14));
+      border-color: rgba(106,168,255,.55);
+      box-shadow: 0 0 0 1px rgba(106,168,255,.12) inset;
+    }
+
+    .scrollhint{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      margin-top: 22px;
+      color: rgba(255,255,255,.70);
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .mouse{
+      width: 22px; height: 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.30);
+      position:relative;
+      opacity:.9;
+    }
+    .mouse::after{
+      content:"";
+      position:absolute; left:50%; top:8px;
+      width: 4px; height: 6px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: rgba(255,255,255,.86);
+      animation: wheel 1.2s ease-in-out infinite;
+    }
+    @keyframes wheel{ 0%{ transform: translate(-50%,0); opacity:.9;} 80%{ transform: translate(-50%,10px); opacity:.2;} 100%{ opacity:.0;} }
+
+    /* ===== LIGHT SECTIONS (from research onward) ===== */
+    .light{
+      background: var(--light-bg);
+      color: var(--light-ink);
+    }
+    .light .tag{
+      border-color: var(--light-stroke);
+      background: rgba(11,16,32,.04);
+      color: rgba(11,16,32,.78);
+      backdrop-filter: none;
+    }
+    .light .dot{ box-shadow:none; }
+    .light a{ color: inherit; }
+
+    .head{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .head h2{
+      margin:0;
+      /*font-family: var(--display);*/
+	  font-family: 'Noto Serif KR', serif;
+      letter-spacing:.25px;
+      /*font-size: 22px;*/
+	  font-size: 33px;
+      color: var(--light-ink);
+    }
+    .head p{
+      margin:0;
+      color: var(--light-muted2);
+	  font-family: 'Noto Serif KR', serif;
+      /*font-size: 13px;*/
+	  font-size: 16px;
+      max-width: 80ch;
+    }
+
+    /* ===== RESEARCH VISUAL ===== */
+    .research-visual{
+      border-radius: 28px;
+      border: 1px solid var(--light-stroke);
+      background: linear-gradient(180deg, rgba(11,16,32,.02), rgba(11,16,32,.01));
+      box-shadow: var(--light-shadow);
+      overflow:hidden;
+      position:relative;
+      height: min(560px, 66vh);
+    }
+    .visual-shell{ position:absolute; inset:0; border-radius: 28px; overflow:hidden; }
+
+/* NEW: center background illustration layer */
+.center-illus{
+  position:absolute;
+  left:49.8%; top:51%;
+  transform: translate(-50%, -50%);
+  width: min(520px, 62%);
+  aspect-ratio: 1 / 1;
+  background: url("0.ChoiLAB_logo2.png") center/contain no-repeat;
+  opacity: .50;
+  filter: saturate(1.05) contrast(1.02);
+  z-index: 3;
+  pointer-events:none;
+}
+
+    /* Quadrants inspired by the provided palette (pastel / clean) */
+    .mapQ{
+      position:absolute; inset:18px;
+      border-radius: 22px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 12px;
+      z-index:2;
+      pointer-events:auto;
+    }
+    .q{
+      border-radius: 18px;
+      border: 1px solid rgba(11,16,32,.10);
+      background: rgba(255,255,255,.70);
+      position:relative;
+      overflow:hidden;
+      transition: .18s ease;
+      padding: 18px 18px 16px;
+      cursor:pointer;
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+    .q:hover{ transform: translateY(-2px); border-color: rgba(11,16,32,.18); box-shadow: 0 16px 44px rgba(11,16,32,.10); }
+    .q.active{ border-color: rgba(11,16,32,.22); box-shadow: 0 0 0 2px rgba(106,168,255,.22) inset, 0 16px 44px rgba(11,16,32,.10); }
+
+    .q.q1{ background: #f7e1f7; } /* soft blue-gray */
+    .q.q2{ background: #f6edcf; } /* warm cream */
+    .q.q3{ background: #d8f2f7; } /* light cyan */
+    .q.q4{ background: #dff1e4; } /* light green */
+
+.q2, 
+.q4{
+  text-align: right;
+  align-items: flex-end;   /* flex 기반일 경우 */
+}
+
+    .q .cap{
+      display:flex;
+      justify-content:space-between;
+      gap: 10px;
+      align-items:flex-start;
+    }
+    .q h3{
+      margin:0;
+      font-family: var(--display);
+      font-size: 20px;
+      letter-spacing:.2px;
+      color: rgba(11,16,32,.92);
+    }
+    .badge{
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(11,16,32,.12);
+      background: rgba(255,255,255,.55);
+      color: rgba(11,16,32,.72);
+      font-family: var(--mono);
+      font-size: 11px;
+      white-space:nowrap;
+    }
+.q2 .badge,
+.q4 .badge{
+  display:block;
+  text-align:left;
+  margin-right:auto;
+}
+    .q ul{
+      margin: 0;
+      padding-left: 18px;
+      font-family: 'Source Serif 4', serif;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+.q2 ul,
+.q4 ul{
+  text-align: right;
+  list-style-position: inside; /* 점이 글자와 함께 정렬되도록 */
+}
+
+    /* Center chip + compass overlays */
+    .chip{
+      position:absolute;
+      inset: 0;
+      display:grid;
+      place-items:center;
+      z-index:4;
+      pointer-events:none;
+    }
+    .chip svg{ width: min(320px, 46%); filter: drop-shadow(0 0 18px rgba(11,16,32,.14)); opacity:.98; }
+    .pulse{ stroke-dasharray: 6 10; animation: dash 2.4s linear infinite; }
+    @keyframes dash{ to{ stroke-dashoffset: -64; } }
+
+
+
+/* 기본 wire: 조금 더 보이게 */
+.chip .wire{
+  opacity: .65;
+  transition: opacity .18s ease, stroke-width .18s ease, filter .18s ease;
+}
+
+/* 활성 방향: 훨씬 튀게 */
+.chip[data-dir="n"]  .wire.n,
+.chip[data-dir="e"]  .wire.e,
+.chip[data-dir="s"]  .wire.s,
+.chip[data-dir="w"]  .wire.w,
+.chip[data-dir="ne"] .wire.ne,
+.chip[data-dir="nw"] .wire.nw,
+.chip[data-dir="se"] .wire.se,
+.chip[data-dir="sw"] .wire.sw{
+  opacity: 1;
+  stroke-width: 5.4;
+  filter:
+    drop-shadow(0 0 6px rgba(69,243,210,.45))
+    drop-shadow(0 0 16px rgba(69,243,210,.45))
+    drop-shadow(0 0 32px rgba(69,243,210,.35));
+}
+
+
+    .compass{
+      position:absolute;
+      inset:0;
+      z-index:5;
+      pointer-events:none;
+      display:grid;
+      place-items:center;
+    }
+    .ring{
+      width: 82%;
+      height: 82%;
+      border-radius: 999px;
+      border: 1px solid rgba(11,16,32,.14);
+      box-shadow: 0 0 0 1px rgba(255,255,255,.75) inset;
+      position:relative;
+      overflow:hidden;
+      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.0), rgba(11,16,32,.05) 65%, rgba(11,16,32,.10) 100%);
+    }
+    .ring::after{
+      content:"";
+      position:absolute; inset:0;
+      background: conic-gradient(from 0deg,
+          rgba(11,16,32,.00),
+          rgba(11,16,32,.10),
+          rgba(11,16,32,.00),
+          rgba(11,16,32,.10),
+          rgba(11,16,32,.00)
+      );
+      opacity:.20;
+      animation: spin 22s linear infinite;
+    }
+    @keyframes spin{ to{ transform: rotate(360deg);} }
+
+    .needle{
+      position:absolute;
+      left:50%; top:50%;
+      width: 4px;
+      height: 36%;
+      transform-origin: 50% 88%;
+      transform: translate(-50%,-88%) rotate(0deg);
+      /* background: linear-gradient(180deg, rgba(106,168,255,.0), rgba(106,168,255,.90)); */
+	  background: linear-gradient(180deg, rgba(255,60,60,.0), rgba(255,60,60,1));
+      border-radius: 999px;
+      /* box-shadow: 0 0 18px rgba(106,168,255,.22); */
+	  box-shadow:
+		0 0 10px rgba(255,60,60,.45),
+		0 0 26px rgba(255,60,60,.35);
+    }
+    .needle::after{
+      content:"";
+      position:absolute;
+      bottom:-10px; left:50%;
+      width: 10px; height: 10px;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: rgba(11,16,32,.86);
+      box-shadow: 0 0 14px rgba(11,16,32,.12);
+    }
+    .north{
+      position:absolute;
+      top: 10px;
+      left:50%;
+      transform: translateX(-50%);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing:.3px;
+      color: rgba(11,16,32,.62);
+    }
+
+    /* Detail boxes below visual */
+    .detail{
+      margin-top: 16px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items:start;
+    }
+    .box{
+      border-radius: var(--r);
+      border: 1px solid var(--light-stroke);
+      background: var(--light-card);
+      padding: 16px;
+      box-shadow: 0 12px 34px rgba(11,16,32,.06);
+    }
+    .box h4{
+      margin:0 0 8px;
+      font-family: var(--mono);
+      font-size: 18px;
+      letter-spacing:.2px;
+      color: rgba(11,16,32,.72);
+    }
+    .box p{ margin:0; color: rgba(11,16,32,.78); font-size: 13px; line-height: 1.65; }
+
+    /* Simple light cards */
+    .card{
+      background: var(--light-card);
+      border: 1px solid var(--light-stroke);
+      border-radius: var(--r2);
+      box-shadow: var(--light-shadow);
+      overflow:hidden;
+    }
+
+    /* Reveal */
+    .reveal{ opacity:0; transform: translateY(10px); transition: .6s ease; }
+    .reveal.in{ opacity:1; transform: translateY(0); }
+
+    /* Footer (navy) */
+    footer{
+      background: #061028;
+      color: rgba(255,255,255,.72);
+      border-top: 1px solid rgba(255,255,255,.10);
+      padding: 26px 0 40px;
+      font-size: 12px;
+    }
+
+    /* Offset anchor scroll for fixed header */
+    section[id]{ scroll-margin-top: 90px; }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .detail{ grid-template-columns: 1fr; }
+      .research-visual{ height: min(560px, 62vh); }
+      .chip svg{ width: min(280px, 54%); }
+      .logo-img{ height: 40px; }
+    }
+    @media (max-width: 720px){
+      .menu{ display:none; }
+      .hamburger{ display:inline-flex; }
+      .home .hero-wrap{ padding-top: 98px; }
+      .motto{ font-size: clamp(32px, 9.8vw, 52px); }
+      .research-visual{ height: min(520px, 60vh); }
+      .mapQ{ inset: 14px; gap:10px; }
+      .ring{ width: 88%; height: 88%; }
+      .q{ padding: 14px 14px 12px; }
+      .q ul{ font-size: 12.5px; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+    }
+	
+/* ===== Resources: grid4 cards (white-theme friendly) ===== */
+
+.grid4{
+  display:grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+/* Card base */
+.rcard{
+  position:relative;
+  overflow:hidden;
+  border-radius: 18px;
+  padding: 22px 18px;
+  border: 1px solid rgba(12,18,35,.10);
+  background: rgba(255,255,255,.86);
+  box-shadow: 0 10px 28px rgba(0,0,0,.08);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+/* subtle highlight layer */
+.rcard::before{
+  content:"";
+  position:absolute;
+  inset:-60px;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(106,168,255,.18), transparent 55%),
+    radial-gradient(circle at 82% 30%, rgba(69,243,210,.14), transparent 56%),
+    radial-gradient(circle at 70% 88%, rgba(181,139,255,.12), transparent 55%);
+  opacity:.65;
+  filter: blur(18px);
+  pointer-events:none;
+}
+
+/* top accent bar (per-card color) */
+.rcard::after{
+  content:"";
+  position:absolute;
+  left: 14px; right: 14px; top: 12px;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(106,168,255,.85), rgba(69,243,210,.85));
+  opacity:.55;
+  transform: scaleX(.92);
+  transform-origin: center;
+  transition: opacity .18s ease, transform .18s ease;
+  pointer-events:none;
+}
+
+.rcard:hover{
+  transform: translateY(-3px);
+  border-color: rgba(106,168,255,.28);
+  box-shadow: 0 18px 46px rgba(0,0,0,.12);
+}
+
+.rcard:hover::after{
+  opacity:.95;
+  transform: scaleX(1);
+}
+
+/* Icon badge */
+.rcard .ico{
+  width: 46px;
+  height: 46px;
+  border-radius: 16px;
+  display:grid;
+  place-items:center;
+  margin-bottom: 12px;
+
+  border: 1px solid rgba(12,18,35,.10);
+  background:
+    radial-gradient(circle at 28% 22%, rgba(106,168,255,.18), transparent 55%),
+    radial-gradient(circle at 80% 82%, rgba(69,243,210,.14), transparent 55%),
+    rgba(255,255,255,.88);
+  box-shadow: 0 10px 22px rgba(0,0,0,.08);
+  font-size: 18px;
+}
+
+/* Title / body */
+.rcard h3{
+  margin: 0 0 8px;
+  font-size: 15px;
+  letter-spacing: .2px;
+  line-height: 1.2;
+  color: rgba(10,14,30,.92);
+}
+
+.rcard p{
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: rgba(10,14,30,.66);
+  max-width: 52ch;
+}
+
+/* Per-card accent tuning (optional but nice) */
+#platforms.rcard::after{ background: linear-gradient(90deg, rgba(69,243,210,.95), rgba(106,168,255,.95)); }
+#models.rcard::after{ background: linear-gradient(90deg, rgba(106,168,255,.95), rgba(181,139,255,.85)); }
+#pipelines.rcard::after{ background: linear-gradient(90deg, rgba(255,184,77,.92), rgba(69,243,210,.82)); }
+#code.rcard::after{ background: linear-gradient(90deg, rgba(181,139,255,.90), rgba(106,168,255,.85)); }
+
+/* Click/Focus accessibility */
+.rcard:focus-within{
+  outline: none;
+  border-color: rgba(106,168,255,.34);
+  box-shadow: 0 0 0 3px rgba(106,168,255,.16), 0 18px 46px rgba(0,0,0,.12);
+}
+
+/* Responsive */
+@media (max-width: 980px){
+  .grid4{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px){
+  .grid4{ grid-template-columns: 1fr; }
+  .rcard{ padding: 16px; }
+}
+
+/* ===== Publications horizontal cards (interactive strip) ===== */
+
+.morelink{
+  color: rgba(10,14,30,.70);
+  text-decoration:none;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(10,14,30,.18);
+  padding-bottom: 3px;
+}
+.morelink:hover{ border-bottom-color: rgba(106,168,255,.55); }
+
+.pub-strip{
+  position:relative;
+  margin-top: 14px;
+  border-radius: 22px;
+}
+
+/* edge hover zones (for sushi scroll) */
+.pub-edge{
+  position:absolute;
+  top: 0;
+  bottom: 0;
+  width: 90px;
+  z-index: 5;
+  pointer-events: none;
+}
+.pub-edge-left{ left: 0; }
+.pub-edge-right{ right: 0; }
+
+.pub-edge::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(90deg, rgba(255,255,255,.92), rgba(255,255,255,0));
+  opacity: .0;
+  transition: opacity .18s ease;
+}
+.pub-edge-right::before{
+  background: linear-gradient(270deg, rgba(255,255,255,.92), rgba(255,255,255,0));
+}
+.pub-strip.is-scrolling .pub-edge::before{ opacity: .55; }
+
+/* rail */
+.pub-rail{
+  display:flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding: 10px 90px 14px; /* leave room for edge hover zones */
+  -webkit-overflow-scrolling: touch;
+  border-radius: 22px;
+  background: rgba(255,255,255,.0);
+}
+
+/* hide scrollbar (still scrollable) */
+.pub-rail{
+  scrollbar-width: none;     /* Firefox */
+  -ms-overflow-style: none;  /* IE/old Edge */
+}
+.pub-rail::-webkit-scrollbar{ display:none; } /* Chrome/Safari */
+
+/* .pub-rail::-webkit-scrollbar{ height: 10px; }*/
+.pub-rail::-webkit-scrollbar-track{ background: rgba(12,18,35,.06); border-radius:999px; }
+.pub-rail::-webkit-scrollbar-thumb{ background: rgba(12,18,35,.18); border-radius:999px; }
+
+/* card */
+.pub-card{
+  flex: 0 0 min(360px, 80vw);
+  scroll-snap-align: start;
+
+  min-height: 300px;
+  
+  position:relative;
+  border-radius: 18px;
+  padding: 16px 16px 14px;
+  border: 1px solid rgba(12,18,35,.10);
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 10px 28px rgba(0,0,0,.08);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+  overflow:hidden;
+}
+
+
+/* subtle tint layer (keeps consistency with your palette) */
+.pub-card::before{
+  content:"";
+  position:absolute;
+  inset:-60px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(106,168,255,.16), transparent 55%),
+    radial-gradient(circle at 85% 30%, rgba(69,243,210,.12), transparent 56%),
+    radial-gradient(circle at 65% 90%, rgba(181,139,255,.10), transparent 55%);
+  opacity:.55;
+  filter: blur(18px);
+  pointer-events:none;
+}
+
+.pub-year{
+  display:inline-block;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: .6px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(12,18,35,.06);
+  color: rgba(10,14,30,.65);
+  margin-bottom: 10px;
+}
+
+.pub-title{
+  margin: 0 0 10px;
+  font-size: 17px;
+  line-height: 1.28;
+  letter-spacing: .1px;
+  color: rgba(10,14,30,.92);
+}
+
+.pub-meta{
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: rgba(10,14,30,.62);
+}
+
+.pub-cta{
+  display:inline-block;
+  font-size: 13px;
+  color: rgba(10,14,30,.78);
+  text-decoration:none;
+  border-bottom: 1px solid rgba(10,14,30,.22);
+  padding-bottom: 3px;
+}
+.pub-cta:hover{ border-bottom-color: rgba(106,168,255,.55); }
+
+/* hover: lift + color shift (like your 2nd screenshot) */
+/*
+.pub-card:hover{
+  transform: translateY(-6px);
+  border-color: rgba(106,168,255,.30);
+  box-shadow: 0 18px 46px rgba(0,0,0,.12);
+  background: linear-gradient(180deg, rgba(106,168,255,.18), rgba(255,255,255,.90));
+}
+.pub-card:hover .pub-year{
+  background: rgba(106,168,255,.20);
+  color: rgba(10,14,30,.82);
+}
+*/
+
+.pub-card:hover{
+  transform: translateY(-8px);
+  border-color: rgba(255, 110, 86, .55);
+  box-shadow: 0 22px 60px rgba(255, 110, 86, .18), 0 18px 46px rgba(0,0,0,.12);
+  background: rgb(0,107,183, .90); /* 코랄 단색 */
+}
+
+.pub-card:hover .pub-title,
+.pub-card:hover .pub-meta,
+.pub-card:hover .pub-cta{
+  color: rgba(255,255,255,.92);
+}
+
+.pub-card:hover .pub-cta{
+  border-bottom-color: rgba(255,255,255,.55);
+}
+
+.pub-card:hover .pub-year{
+  background: rgba(255,255,255,.92);
+  color: rgba(0,107,183, .95);
+}
+
+/* keyboard focus */
+.pub-card:focus-within{
+  outline:none;
+  transform: translateY(-6px);
+  border-color: rgba(106,168,255,.34);
+  box-shadow: 0 0 0 3px rgba(106,168,255,.16), 0 18px 46px rgba(0,0,0,.12);
+}
+
+/* responsive */
+@media (max-width: 720px){
+  .pub-edge{ width: 62px; }
+  .pub-rail{ padding-left: 62px; padding-right: 62px; }
+  .pub-card{ flex-basis: min(320px, 86vw); }
+}
+  </style>
+</head>
+
+<body>
+  <div class="fx" aria-hidden="true"></div>
+
+  <header id="topHeader">
+    <div class="nav">
+      <a class="brand" href="#home" aria-label="ChoiLab Home">
+        <!-- Put 0.ChoiLAB_logo2.png in the same folder -->
+        <img class="logo-img" src="0.ChoiLAB_logo2.png" alt="ChoiLab logo">
+        <div class="txt">
+          <div class="title">NPBL</div>
+          <div class="sub"><b>N</b>atural <b>P</b>roducts <b>B</b>ioinformatics <b>L</b>ab.</div>
+        </div>
+      </a>
+
+      <button class="hamburger" id="openDrawer">☰ Menu</button>
+
+      <!-- Menu structure preserved -->
+      <nav class="menu" aria-label="Primary navigation">
+        <a href="#home" class="active">Home</a>
+        <a href="#research">Research</a>
+
+        <div class="dd" data-dd>
+          <button type="button" aria-haspopup="true" aria-expanded="false">Resources ▾</button>
+          <div class="panel" role="menu">
+            <a href="#resources" data-jump="platforms">Platforms <span class="kbd">Alt+1</span></a>
+            <a href="#resources" data-jump="models">Models <span class="kbd">Alt+2</span></a>
+            <a href="#resources" data-jump="pipelines">Pipelines <span class="kbd">Alt+3</span></a>
+            <a href="#resources" data-jump="code">Code <span class="kbd">Alt+4</span></a>
+          </div>
+        </div>
+
+        <a href="#publications">Publications</a>
+        <a href="#people">People</a>
+        <a href="#news">News & Gallery</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile drawer -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-label="Mobile menu">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div style="font-family:var(--display);letter-spacing:.3px;color:rgba(255,255,255,.92);">Menu</div>
+        <button class="xbtn" id="closeDrawer">Close ✕</button>
+      </div>
+      <a href="#home" class="mnav">Home</a>
+      <a href="#research" class="mnav">Research</a>
+      <a href="#resources" class="mnav" data-jump="platforms">Resources — Platforms</a>
+      <a href="#resources" class="mnav" data-jump="models">Resources — Models</a>
+      <a href="#resources" class="mnav" data-jump="pipelines">Resources — Pipelines</a>
+      <a href="#resources" class="mnav" data-jump="code">Resources — Code</a>
+      <a href="#publications" class="mnav">Publications</a>
+      <a href="#people" class="mnav">People</a>
+      <a href="#news" class="mnav">News & Gallery</a>
+      <a href="#contact" class="mnav">Contact Us</a>
+      <div style="margin-top:auto;color:rgba(255,255,255,.55);font-size:12px;font-family:var(--mono);">
+        Tip: Press <b>Alt+1..4</b> to jump within Resources.
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- HOME (video background) -->
+    <section id="home" class="home">
+      <!-- Put ChoiLab_video2.mp4 in the same folder -->
+      <video class="bgvideo" autoplay muted loop playsinline>
+        <source src="ChoiLab_video2.mp4" type="video/mp4">
+      </video>
+
+      <div class="wrap hero-wrap">
+        <div class="hero reveal">
+          <!-- <div class="tag"><span class="dot"></span><span>Biology → Omics → Intelligence</span></div> -->
+
+          <!-- <h1 class="motto" aria-label="Lab motto">
+            <span>Decoding genomes.</span>
+            <span class="accent">Integrating omics.</span>
+            <span>Designing biological intelligence.</span>
+          </h1> -->
+
+          <h1 class="motto" aria-label="Lab motto">
+            <span>Natural Products</span>
+            <span><span class="accent">Bioinformatics</span> Lab.</span>
+          </h1>
+
+		  <!--
+          <p class="lede">
+            We connect <b>genomes</b>, <b>multi-omics</b>, and <b>AI</b> into frameworks —
+            turning biological data into hypotheses, candidates, and resources.
+          </p>
+		  -->
+		  <!--
+          <h1 class="lede">
+		    <span>Decoding genomes. Integrating multi-omics. Designing biological intelligence.<br></span>
+			<span>— turning biological data into hypotheses, candidates, and resources.</span>
+          </h1>
+		  -->
+<h1 class="lede" aria-label="Lab description">
+  <span class="k1">Decoding genomes.</span>
+  <span class="k2">Integrating multi-omics.</span>
+  <span class="k3">Designing biological intelligence.</span><br>
+  <span class="tail">— turning biological data into hypotheses, candidates, and resources.</span>
+</h1>
+		  
+		  <!--
+          <p class="lede">
+            We connect <b>genomes</b>, <b>multi-omics</b>, and <b>AI</b> into frameworks —
+            turning biological data into hypotheses, candidates, and resources.
+          </p>
+		  -->
+
+          <div class="cta">
+            <a class="btn primary" href="#research">Explore Research ▸</a>
+            <a class="btn" href="#resources">View Resources ▸</a>
+            <a class="btn" href="#contact">Join / Contact ▸</a>
+          </div>
+
+          <div class="scrollhint" aria-hidden="true"><span>SCROLL</span><span class="mouse"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH (LIGHT) -->
+    <section id="research" class="light">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <h2>Research</h2>
+            <p>Click each quadrant to view details below (Focus / Output).</p>
+          </div>
+          <div class="tag"><span class="dot"></span><span>Interactive compass map</span></div>
+        </div>
+
+        <div class="research-visual reveal" id="visual">
+          <div class="visual-shell">
+		  
+		    <!-- NEW: Center background illustration -->
+		    <div class="center-illus" aria-hidden="true"></div>
+		  
+            <!-- Quadrants with content (replacing tiles) -->
+            <div class="mapQ" aria-label="Research quadrants">
+              <div class="q q1 active" tabindex="0" role="button" aria-pressed="true" data-k="p1" data-angle="-45">
+                <div class="cap">
+                  <h3>Natural Products & Microbes</h3>
+                  <!-- <span class="badge">P1</span> -->
+                </div>
+                <ul>
+                  <li>Bioactive compounds from nature</li>
+                  <li>Plant–microbe interactions</li>
+                </ul>
+              </div>
+
+              <div class="q q2" tabindex="0" role="button" aria-pressed="false" data-k="p2" data-angle="45">
+                <div class="cap">
+                  <h3>Digital System & Databases</h3>
+                  <!-- <span class="badge">P2</span> -->
+                </div>
+                <ul>
+                  <li>AI-driven analysis</li>
+                  <li>Embedding</li>
+                  <li>Computational biology infrastructure</li>
+                </ul>
+              </div>
+
+              <div class="q q3" tabindex="0" role="button" aria-pressed="false" data-k="p3" data-angle="-135">
+                <div class="cap">
+                  <h3>Genomics & Multi-Omics</h3>
+                  <!-- <span class="badge">P3</span> -->
+                </div>
+                <ul>
+                  <li>Genome assembly</li>
+                  <li>Gene prediction & annotation</li>
+                  <li>Comparative & evolutionary genomics</li>
+                </ul>
+              </div>
+
+              <div class="q q4" tabindex="0" role="button" aria-pressed="false" data-k="p4" data-angle="135">
+                <div class="cap">
+                  <h3>Chemical & Synthetic Biology</h3>
+                  <!-- <span class="badge">P4</span> -->
+                </div>
+                <ul>
+                  <li>Chemical compound–protein interaction (CPI)</li>
+                  <li>Synthetic biology</li>
+                  <li>Structure–function prediction</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- AI chip (animated) -->
+            <div class="chip" aria-hidden="true">
+              <svg viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="70" y="70" width="80" height="80" rx="16" stroke="rgba(11,16,32,.62)" stroke-width="2"/>
+                <rect x="86" y="86" width="48" height="48" rx="12" fill="rgba(106,168,255,.16)" stroke="rgba(106,168,255,.55)" stroke-width="2"/>
+                <g stroke="rgba(11,16,32,.55)" stroke-width="2" stroke-linecap="round">
+                  <path d="M110 52v14"/><path d="M90 52v14"/><path d="M130 52v14"/>
+                  <path d="M110 154v14"/><path d="M90 154v14"/><path d="M130 154v14"/>
+                  <path d="M52 110h14"/><path d="M52 90h14"/><path d="M52 130h14"/>
+                  <path d="M154 110h14"/><path d="M154 90h14"/><path d="M154 130h14"/>
+                </g>
+                <g class="pulse" stroke="rgba(69,243,210,.78)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <path class="wire n" d="M110 86V62"/>
+  <path class="wire e" d="M134 110h22"/>
+  <path class="wire w" d="M86 110H62"/>
+  <path class="wire s" d="M110 134v22"/>
+  <path class="wire nw" d="M86 86l-18-18"/>
+  <path class="wire ne" d="M134 86l18-18"/>
+  <path class="wire sw" d="M86 134l-18 18"/>
+  <path class="wire se" d="M134 134l18 18"/>
+                </g>
+                <g fill="rgba(11,16,32,.72)">
+                  <circle cx="110" cy="62" r="3.2"/><circle cx="62" cy="110" r="3.2"/><circle cx="156" cy="110" r="3.2"/><circle cx="110" cy="156" r="3.2"/>
+                  <circle cx="68" cy="68" r="3.2"/><circle cx="152" cy="68" r="3.2"/><circle cx="68" cy="152" r="3.2"/><circle cx="152" cy="152" r="3.2"/>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Compass needle (mouse/scroll reactive) -->
+            <div class="compass" aria-hidden="true">
+              <div class="ring">
+                <div class="north">N</div>
+                <div class="needle" id="needle"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Focus + Output details (updated by clicking quadrants) -->
+        <div class="detail">
+          <div class="box reveal">
+            <h4>Focus</h4>
+            <p id="focusText">IMG + DETAIL e.g., Discover bioactive molecules and microbial functions from nature, and connect them to biological significance ...</p>
+          </div>
+          <div class="box reveal">
+            <h4>Output</h4>
+            <p id="outText">IMG + DETAIL e.g., Candidate lists, curated datasets, and interpretable evidence for downstream validation ...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESOURCES (LIGHT) -->
+    <section id="resources" class="light">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <h2>Resources</h2>
+            <p>Platforms / Models / Pipelines / Code.</p>
+          </div>
+          <div class="tag"><span class="dot"></span><span>Clean cards</span></div>
+        </div>
+
+        <div class="grid4 reveal">
+          <div class="rcard" id="platforms">
+            <div class="ico">🧭</div>
+            <h3>Platforms</h3>
+            <p>Interactive databases & explorers (search, visualization, embedding/network views).</p>
+          </div>
+          <div class="rcard" id="models">
+            <div class="ico">🧠</div>
+            <h3>Models</h3>
+            <p>Predictors/rankers, representation learning, structure-function inference.</p>
+          </div>
+          <div class="rcard" id="pipelines">
+            <div class="ico">🧬</div>
+            <h3>Pipelines</h3>
+            <p>Data → QC → features/embeddings → modeling → validation → deployment.</p>
+          </div>
+          <div class="rcard" id="code">
+            <div class="ico">&lt;/&gt;</div>
+            <h3>Code</h3>
+            <p>Reproducible scripts, benchmarks, templates. (Add GitHub buttons later.)</p>
+          </div>
+        </div>
+		<!--
+        <div class="card reveal">
+          <div style="padding:18px 18px;color:var(--light-muted);">
+            ... Link our lab's platforms, tools, and repositories here.
+          </div>
+        </div>
+		-->
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS 
+    <section id="publications" class="light">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <h2>Publications</h2>
+            <p>Add our lab's publication list here (papers, preprints, conferences).</p>
+          </div>
+          <div class="tag"><span class="dot"></span><span>Next step</span></div>
+        </div>
+        <div class="card reveal"><div style="padding:18px 18px;color:var(--light-muted);">
+          ... Publication list / DOI links / Scholar button.
+        </div></div>
+      </div>
+    </section>-->
+
+<section id="publications" class="light">
+  <div class="wrap">
+    <div class="head reveal">
+      <div>
+        <h2>Publications</h2>
+        <p class="muted">Hover cards / Move mouse to edges to scroll (*Later, add our lab's publications.)</p>
+      </div>
+      <a class="morelink" href="#" target="_blank" rel="noopener">Explore More ↗</a>
+    </div>
+
+    <div class="pub-strip reveal">
+      <div class="pub-edge pub-edge-left" aria-hidden="true"></div>
+
+      <div class="pub-rail" id="pubRail" tabindex="0" aria-label="Publications horizontal list">
+        <!-- 카드 1 -->
+        <article class="pub-card">
+          <div class="pub-year">2024</div>
+          <h3 class="pub-title">Process optimization for microfluidic preparation of liposomes using food-grade components</h3>
+          <p class="pub-meta">Hong S-C, Hong CR, Kim M, … <i>Food Chemistry</i> (451:139437)</p>
+          <a class="pub-cta" href="#" target="_blank" rel="noopener">View Details</a>
+        </article>
+
+        <article class="pub-card">
+          <div class="pub-year">2024</div>
+          <h3 class="pub-title">Myrosinase isogenes in wasabi and their putative roles in glucosinolate metabolism</h3>
+          <p class="pub-meta">Truong TQ, Park YJ, … <i>BMC Plant Biology</i> (24:353)</p>
+          <a class="pub-cta" href="#" target="_blank" rel="noopener">View Details</a>
+        </article>
+
+        <article class="pub-card">
+          <div class="pub-year">2023</div>
+          <h3 class="pub-title">A peptide encoded by a highly conserved gene in <i>Streptomyces</i> shows antimicrobial activity</h3>
+          <p class="pub-meta">Jeon BJ, Yoo N, … <i>Front. Plant Sci.</i> (14:1250906)</p>
+          <a class="pub-cta" href="#" target="_blank" rel="noopener">View Details</a>
+        </article>
+
+        <article class="pub-card">
+          <div class="pub-year">2022</div>
+          <h3 class="pub-title">A comparative genomic analysis of lichen-forming fungi reveals new insights into fungal lifestyles</h3>
+          <p class="pub-meta">Song H, Kim K-T, … <i>Scientific Reports</i> (12:10724)</p>
+          <a class="pub-cta" href="#" target="_blank" rel="noopener">View Details</a>
+        </article>
+
+        <article class="pub-card">
+          <div class="pub-year">2022</div>
+          <h3 class="pub-title">A comparative genomic analysis of lichen-forming fungi reveals new insights into fungal lifestyles</h3>
+          <p class="pub-meta">Song H, Kim K-T, … <i>Scientific Reports</i> (12:10724)</p>
+          <a class="pub-cta" href="#" target="_blank" rel="noopener">View Details</a>
+        </article>
+		
+        <article class="pub-card">
+          <div class="pub-year">2022</div>
+          <h3 class="pub-title">A comparative genomic analysis of lichen-forming fungi reveals new insights into fungal lifestyles</h3>
+          <p class="pub-meta">Song H, Kim K-T, … <i>Scientific Reports</i> (12:10724)</p>
+          <a class="pub-cta" href="#" target="_blank" rel="noopener">View Details</a>
+        </article>
+        <!-- 필요하면 여기 계속 추가 -->
+      </div>
+
+      <div class="pub-edge pub-edge-right" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- PEOPLE -->
+    <section id="people" class="light">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <h2>People</h2>
+            <p>PI / Researchers / Students / Collaborators.</p>
+          </div>
+          <div class="tag"><span class="dot"></span><span>Next step</span></div>
+        </div>
+        <div class="card reveal"><div style="padding:18px 18px;color:var(--light-muted);">
+          ... Profile
+        </div></div>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section id="news" class="light">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <h2>News & Gallery</h2>
+            <p>News posts, seminars, awards, photos.</p>
+          </div>
+          <div class="tag"><span class="dot"></span><span>Next step</span></div>
+        </div>
+        <div class="card reveal"><div style="padding:18px 18px;color:var(--light-muted);">
+          ... News list / gallery grid.
+        </div></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="light">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <h2>Contact Us</h2>
+            <p><b>If you are interested in research, please contact us :)</b></p>
+          </div>
+          <div class="tag"><span class="dot"></span><span>Next step</span></div>
+        </div>
+        <div class="card reveal"><div style="padding:18px 18px;color:var(--light-muted);">
+          <b>Email</b> jaeyoung.choi@khu.ac.kr<br><br>
+		  <b>Office</b> +82-31-201-2695<br><br>
+		  <b>Address</b> 1732, Deogyeong-daero, Giheung-gu, Yongin-si, Gyeonggi-do 17104, Republic of Korea<br><br>
+		  <b>Laboratory</b> 생명과학대학 207-1호
+        </div></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>Copyright ©<span id="year"></span> ChoiLab All Rights Reserved.</div>
+        <div style="font-family:var(--mono);">Prototype</div>
+      </div>
+    </footer>
+  </main>
+  <script>
+    const qs = (s, el=document) => el.querySelector(s);
+    const qsa = (s, el=document) => Array.from(el.querySelectorAll(s));
+
+    // Header scrolled state
+    const header = qs("#topHeader");
+    const setHeader = () => header?.classList.toggle("scrolled", (window.scrollY||0) > 24);
+    window.addEventListener("scroll", setHeader, {passive:true});
+    setHeader();
+
+    // Reveal on scroll
+    const rev = new IntersectionObserver((ents)=>{
+      ents.forEach(e=>{ if(e.isIntersecting) e.target.classList.add("in"); });
+    }, { threshold: 0.12 });
+    qsa(".reveal").forEach(el=>rev.observe(el));
+
+    // Active nav highlight
+    const sections = qsa("main section[id]");
+    const navLinks = qsa(".menu a[href^='#']");
+    const navObs = new IntersectionObserver((ents)=>{
+      ents.forEach(e=>{
+        if(!e.isIntersecting) return;
+        navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href")==="#"+e.target.id));
+      });
+    }, { rootMargin: "-40% 0px -55% 0px", threshold: 0.05 });
+    sections.forEach(s=>navObs.observe(s));
+
+    // Dropdowns
+    function closeAll(){ qsa("[data-dd]").forEach(dd=>dd.classList.remove("open")); }
+    qsa("[data-dd] > button").forEach(btn=>{
+      btn.addEventListener("click",(ev)=>{
+        ev.stopPropagation();
+        const dd = btn.closest("[data-dd]");
+        const open = dd.classList.contains("open");
+        closeAll();
+        dd.classList.toggle("open", !open);
+      });
+    });
+    document.addEventListener("click", closeAll);
+
+    // Drawer
+    const drawer = qs("#drawer");
+    const openDrawer = qs("#openDrawer");
+    const closeDrawer = qs("#closeDrawer");
+    const mnav = qsa(".mnav");
+    function setDrawer(open){
+      drawer.classList.toggle("open", open);
+      drawer.setAttribute("aria-hidden", String(!open));
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+    openDrawer?.addEventListener("click", ()=>setDrawer(true));
+    closeDrawer?.addEventListener("click", ()=>setDrawer(false));
+    drawer?.addEventListener("click",(e)=>{ if(e.target === drawer) setDrawer(false); });
+    mnav.forEach(a=>a.addEventListener("click", ()=>setDrawer(false)));
+
+    // Optional: jump inside Resources from dropdown or mobile items
+    function jumpTo(id){
+      const el = qs("#"+id);
+      if(!el) return;
+      el.scrollIntoView({behavior:"smooth", block:"start"});
+      el.animate([{transform:"scale(.98)"},{transform:"scale(1)"}], {duration: 420, easing:"ease-out"});
+    }
+    qsa("[data-jump]").forEach(a=>{
+      a.addEventListener("click",()=>{
+        const t = a.getAttribute("data-jump");
+        if(!t) return;
+        setTimeout(()=>jumpTo(t), 10);
+      });
+    });
+
+    // Keyboard shortcuts Alt+1..4 for Resources
+    document.addEventListener("keydown",(e)=>{
+      if(!e.altKey) return;
+      const map = { "1":"platforms", "2":"models", "3":"pipelines", "4":"code" };
+      if(map[e.key]){
+        e.preventDefault();
+        qs("#resources")?.scrollIntoView({behavior:"smooth", block:"start"});
+        setTimeout(()=>jumpTo(map[e.key]), 120);
+      }
+    });
+
+    // Research quadrants -> detail text
+    const quads = qsa(".q[data-k]");
+    const focus = qs("#focusText");
+    const out = qs("#outText");
+	
+const chip = qs(".chip");
+const dirMap = { p1:"nw", p2:"ne", p3:"sw", p4:"se" }; // quadrant→회로 방향
+
+let snapAngle = null;   // hover/active 스냅 각도
+let currentAngle = 0;   // needle 부드러운 보간용
+
+    const data = {
+      p1: {
+        f: "IMG + DETAIL e.g., Discover bioactive molecules and microbial functions from nature, and connect them to biological significance ...",
+        o: "IMG + DETAIL e.g., Candidate lists, curated datasets, and interpretable evidence for downstream validation ..."
+      },
+      p2: {
+        f: "IMG + DETAIL e.g., Build AI-derived analysis workflows that scale: embeddings, quantification, and robust computational infrastructure ...",
+        o: "IMG + DETAIL e.g., Applicable pipelines, models/benchmarks, and comprehensive databases for lab-wide effectivity ..."
+      },
+      p3: {
+        f: "IMG + DETAIL e.g., Decode genomes using assembly, annotation, and comparative genomics, then extend to transcriptome/metabolome integration ...",
+        o: "IMG + DETAIL e.g., Genome resources, multi-omics summaries, and context-aware prioritization signals ..."
+      },
+      p4: {
+        f: "IMG + DETAIL e.g., Bridge chemistry and synthetic biology to predict and design functional systems, guided by structure–function reasoning ...",
+        o: "IMG + DETAIL e.g., CPI profilings, design candidates, and structure-guided hypotheses ready for wet-lab validation ..."
+      }
+    };
+function setActive(k){
+  quads.forEach(q=>{
+    const on = q.dataset.k === k;
+    q.classList.toggle("active", on);
+    q.setAttribute("aria-pressed", String(on));
+  });
+
+  if(focus) focus.textContent = data[k].f;
+  if(out) out.textContent = data[k].o;
+
+  chip?.setAttribute("data-dir", dirMap[k] || "");
+
+  const active = quads.find(x => x.dataset.k === k);
+  if(active) snapAngle = Number(active.dataset.angle || 0);
+}
+quads.forEach(q=>{
+  q.addEventListener("mouseenter", ()=>{
+    snapAngle = Number(q.dataset.angle || 0);
+    chip?.setAttribute("data-dir", dirMap[q.dataset.k] || "");
+  });
+
+  q.addEventListener("mouseleave", ()=>{
+    snapAngle = null;
+    const ak = qs(".q.active")?.dataset.k;
+    chip?.setAttribute("data-dir", dirMap[ak] || "");
+  });
+
+  q.addEventListener("click", ()=>setActive(q.dataset.k));
+  q.addEventListener("keydown",(e)=>{
+    if(e.key==="Enter"||e.key===" "){ e.preventDefault(); setActive(q.dataset.k); }
+  });
+});
+
+    // Compass needle reacts to scroll + mouse
+    const needle = qs("#needle");
+    const visual = qs("#visual");
+    let mouseAngle = 0;
+    const clamp = (v,min,max)=>Math.max(min, Math.min(max,v));
+
+    visual?.addEventListener("mousemove",(e)=>{
+      const r = visual.getBoundingClientRect();
+      const cx = r.left + r.width/2;
+      const cy = r.top + r.height/2;
+      const dx = e.clientX - cx;
+      const dy = e.clientY - cy;
+      const ang = Math.atan2(dy, dx) * (180/Math.PI) + 90;
+      mouseAngle = ang;
+    });
+
+setActive("p1");
+
+function animateNeedle(){
+  const scroll = window.scrollY || 0;
+  const scrollAngle = (scroll % 900) / 900 * 40 - 20; // -20..+20
+
+  // NEW: 스냅이 있으면 그 각도로, 없으면 기존 방식
+  const base = (snapAngle !== null)
+    ? snapAngle
+    : clamp(scrollAngle + (mouseAngle * 0.08), -35, 35);
+
+  // NEW: 부드럽게 따라가기(스냅이 "탁" 붙는 느낌 + 약간의 탄성)
+  currentAngle += (base - currentAngle) * 0.18;
+
+  if(needle) needle.style.transform = `translate(-50%,-88%) rotate(${currentAngle}deg)`;
+
+  requestAnimationFrame(animateNeedle);
+}
+    animateNeedle();
+
+    // Footer year
+    qs("#year").textContent = new Date().getFullYear();
+</script>
+<script>
+(() => {
+  const rail = document.getElementById('pubRail');
+  if(!rail) return;
+
+  const strip = rail.closest('.pub-strip');
+  const left = strip.querySelector('.pub-edge-left');
+  const right = strip.querySelector('.pub-edge-right');
+
+  let dir = 0;           // -1 left, +1 right, 0 stop
+  let rafId = null;
+  let lastT = 0;
+
+  // speed tuning (px per second). Raise for faster “sushi”
+  const SPEED = 680;
+
+  const step = (t) => {
+    if(!lastT) lastT = t;
+    const dt = Math.min(0.032, (t - lastT) / 1000);
+    lastT = t;
+
+    if(dir !== 0){
+      rail.scrollLeft += dir * SPEED * dt;
+      strip.classList.add('is-scrolling');
+      rafId = requestAnimationFrame(step);
+    }else{
+      strip.classList.remove('is-scrolling');
+      rafId = null;
+      lastT = 0;
+    }
+  };
+
+  const start = (d) => {
+    dir = d;
+    if(!rafId) rafId = requestAnimationFrame(step);
+  };
+  const stop = () => { dir = 0; };
+
+  // edge hover controls
+  left.addEventListener('mouseenter', () => start(-1));
+  left.addEventListener('mouseleave', stop);
+  right.addEventListener('mouseenter', () => start(1));
+  right.addEventListener('mouseleave', stop);
+
+  // touch/pen: no auto scroll
+  const stopOnTouch = () => stop();
+  rail.addEventListener('touchstart', stopOnTouch, {passive:true});
+  rail.addEventListener('pointerdown', stopOnTouch);
+
+  // optional: shift+wheel makes horizontal scroll smoother on desktops
+  rail.addEventListener('wheel', (e) => {
+    if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){
+      rail.scrollLeft += e.deltaY;
+      e.preventDefault();
+    }
+  }, {passive:false});
+})();
+</script>
+
+</body>
+</html>
